@@ -1,2 +1,6 @@
+# AstrBot 会依据本文件安装依赖；插件不在运行时自行执行 pip。
 httpx>=0.24.0
 beautifulsoup4>=4.12.0
+Pillow>=10.0.0
+Jinja2>=3.1.0
+# 可选外部程序（缺失时自动降级发原链接）：yt-dlp

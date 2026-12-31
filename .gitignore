@@ -22,3 +22,15 @@ x_tweet_cache/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 敏感文件：cookie / 密钥 / 本机私有配置，切勿提交
+cookies.txt
+*.cookie
+*_secret*
+config.local.*
+*.token
+
+# 打包产物
+dist/
+release/
+*.zip

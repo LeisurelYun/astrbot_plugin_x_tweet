@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tooling and dependencies
+        run: python -m pip install --upgrade pip ruff httpx beautifulsoup4 Pillow Jinja2 pyyaml
+      - name: Ruff (lint)
+        run: ruff check .
+      - name: Ruff (format check)
+        run: ruff format --check .
+      - name: Byte-compile check
+        run: python -m compileall -q main.py x_tweet
+      - name: Validate metadata and schema
+        run: |
+          python -c "import json, pathlib, yaml; s=json.loads(pathlib.Path('_conf_schema.json').read_text(encoding='utf-8')); m=yaml.safe_load(pathlib.Path('metadata.yaml').read_text(encoding='utf-8')); assert m.get('astrbot_version'), 'missing astrbot_version'; assert isinstance(s, dict) and len(s) == 6, 'expected 6 config groups'; print('schema groups:', list(s.keys()))"

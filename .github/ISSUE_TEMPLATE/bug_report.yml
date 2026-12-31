@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+name: 问题反馈
+description: 报告解析失败、发送异常或配置问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交前请先脱敏日志**：不要粘贴 Cookie、代理地址（含账号密码）、token、
+        完整 URL query 或任何密钥。凭据泄露无法撤回，我们会直接关闭含敏感信息的 issue。
+  - type: input
+    id: astrbot_version
+    attributes:
+      label: AstrBot 版本
+      placeholder: "例如 4.29.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: 平台适配器
+      options:
+        - aiocqhttp / OneBot
+        - QQ 官方
+        - Telegram
+        - Discord
+        - 其它（请在正文补充）
+    validations:
+      required: true
+  - type: input
+    id: plugin_version
+    attributes:
+      label: 插件版本
+      placeholder: "见 metadata.yaml 的 version"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 发了什么链接 / 命令，期望什么，实际发生什么
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏后的日志
+      description: 只保留异常类型与关键提示行，删掉 URL query、代理与凭据
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已按「服务依赖与降级」的排查清单检查过代理与上游可用性
+          required: false
+        - label: 我已确认日志中不含 Cookie / 代理地址 / token
+          required: true
