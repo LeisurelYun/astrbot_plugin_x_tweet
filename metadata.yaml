@@ -20,7 +20,7 @@ help: |
     /xt 关闭 / 开启     —— 仅关闭 / 恢复当前会话的自动解析（仅管理员）
     /xt 清理 [确认]     —— 预览 / 清理过期缓存文件（仅管理员）
     /xt 渲染自检        —— 检测自定义 t2i 端点连通性与协议（仅管理员）
-version: v2.0.0
+version: v2.0.1
 author: leisurelyun
 repo: https://github.com/LeisurelYun/astrbot_plugin_x_tweet
 category: utility
